@@ -1,0 +1,5 @@
+model,display_name,accuracy
+svm_rbf,SVM (RBF),0.9705882352941176
+random_forest,Random Forest,0.9529411764705882
+logistic_regression,Logistische Regression,0.9352941176470588
+svm_linear,SVM (linear),0.9352941176470588

@@ -1,0 +1,186 @@
+{
+  "provenance": {
+    "evidence": "stored_notebook_outputs_without_reexecution",
+    "dataset_sha256": "041f174218c1762eb8f368343274b6f9f1fddb5e40d7f540852ecb2efc42e8ac",
+    "source_notebooks": {
+      "supervised": {
+        "filename": "Machine_Learning_Projekt_Final_Supervised.ipynb",
+        "sha256": "a2de3b6a976acff8d34494097bcfee3889e0ac09050d49c2419c3324ebf73c16",
+        "cells": 109,
+        "code_cells": 41,
+        "markdown_cells": 68,
+        "public_copy_sha256": "d6d9e384fbfef0965aeff2e124d5105dafaaf21718807169e33847b2366ab395"
+      },
+      "unsupervised": {
+        "filename": "Machine_Learning_Projekt_Final_Unsupervised.ipynb",
+        "sha256": "72727c2a59d7d3b582fa14701039d5eef0d81e52ae7d4ffaf169ef7957b0ac16",
+        "cells": 79,
+        "code_cells": 29,
+        "markdown_cells": 50,
+        "public_copy_sha256": "773bc479a2e734628059393b37406ddae2a4ee0427cef4bd5dd06ab940e8aa67"
+      }
+    }
+  },
+  "reference_environment": {
+    "note": "compatible portfolio environment; original run versions were not stored",
+    "python": "3.12",
+    "random_state": 42
+  },
+  "dataset": {
+    "rows": 846,
+    "feature_columns": 18,
+    "target_column": "class",
+    "missing_cells_before_imputation": 41,
+    "class_counts": {
+      "bus": 218,
+      "car": 429,
+      "van": 199
+    },
+    "uci_original_label_mapping": {
+      "opel": "car",
+      "saab": "car"
+    }
+  },
+  "run": {
+    "holdout_fraction": 0.2,
+    "train_rows": 676,
+    "test_rows": 170
+  },
+  "supervised": {
+    "selected_model": "svm_rbf",
+    "selection_basis": "highest accuracy on the single stored holdout split",
+    "models": {
+      "logistic_regression": {
+        "display_name": "Logistische Regression",
+        "parameters": {
+          "max_iter": 2000,
+          "random_state": 42
+        },
+        "accuracy": 0.9352941176470588,
+        "confusion_matrix": [
+          [
+            42,
+            1,
+            1
+          ],
+          [
+            5,
+            78,
+            3
+          ],
+          [
+            0,
+            1,
+            39
+          ]
+        ]
+      },
+      "random_forest": {
+        "display_name": "Random Forest",
+        "parameters": {
+          "n_estimators": 100,
+          "random_state": 42
+        },
+        "accuracy": 0.9529411764705882,
+        "confusion_matrix": [
+          [
+            43,
+            1,
+            0
+          ],
+          [
+            2,
+            80,
+            4
+          ],
+          [
+            0,
+            1,
+            39
+          ]
+        ]
+      },
+      "svm_linear": {
+        "display_name": "SVM (linear)",
+        "parameters": {
+          "kernel": "linear",
+          "probability": true,
+          "random_state": 42
+        },
+        "accuracy": 0.9352941176470588,
+        "confusion_matrix": [
+          [
+            43,
+            0,
+            1
+          ],
+          [
+            6,
+            78,
+            2
+          ],
+          [
+            1,
+            1,
+            38
+          ]
+        ]
+      },
+      "svm_rbf": {
+        "display_name": "SVM (RBF)",
+        "parameters": {
+          "kernel": "rbf",
+          "probability": true,
+          "random_state": 42
+        },
+        "accuracy": 0.9705882352941176,
+        "confusion_matrix": [
+          [
+            44,
+            0,
+            0
+          ],
+          [
+            1,
+            82,
+            3
+          ],
+          [
+            0,
+            1,
+            39
+          ]
+        ]
+      }
+    }
+  },
+  "unsupervised": {
+    "pca": {
+      "components_for_95_percent_variance": 7
+    },
+    "kmeans": {
+      "selected_k": 3,
+      "n_init": 10,
+      "random_state": 42,
+      "inertia": 5551.22,
+      "silhouette_score": 0.418,
+      "cluster_sizes": [
+        233,
+        435,
+        8
+      ]
+    },
+    "dbscan": {
+      "eps": 1.5,
+      "min_samples": 5,
+      "clusters_excluding_noise": 2,
+      "noise_points": 73,
+      "noise_fraction": 0.10798816568047337,
+      "label_counts": {
+        "-1": 73,
+        "0": 599,
+        "1": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+model,true_label,pred_bus,pred_car,pred_van
+logistic_regression,bus,42,1,1
+logistic_regression,car,5,78,3
+logistic_regression,van,0,1,39
+random_forest,bus,43,1,0
+random_forest,car,2,80,4
+random_forest,van,0,1,39
+svm_linear,bus,43,0,1
+svm_linear,car,6,78,2
+svm_linear,van,1,1,38
+svm_rbf,bus,44,0,0
+svm_rbf,car,1,82,3
+svm_rbf,van,0,1,39

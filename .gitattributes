@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+*.ipynb text eol=lf linguist-language=Jupyter Notebook
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
