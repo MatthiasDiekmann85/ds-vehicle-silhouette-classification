@@ -1,5 +1,7 @@
 # Fahrzeugklassifikation mit Supervised und Unsupervised Learning
 
+![Tests](https://github.com/MatthiasDiekmann85/vehicle-silhouette-classification/actions/workflows/tests.yml/badge.svg)
+
 Dieses Projekt untersucht, wie gut sich Fahrzeuge allein anhand von 18 geometrischen Silhouettenmerkmalen unterscheiden lassen. Zwei komplementäre Analysen betrachten dieselbe Datenbasis: eine überwachte Klassifikation mit bekannten Klassenlabels und ein unüberwachtes Clustering ohne Nutzung der Labels beim Modelltraining.
 
 ## Ziel
@@ -62,6 +64,10 @@ Rohdaten sind trotz geklärter Datensatzlizenz bewusst nicht Teil dieses Reposit
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── LICENSE
 ├── notebooks/
 │   ├── fahrzeugklassifikation_supervised.ipynb
 │   └── fahrzeugklassifikation_unsupervised.ipynb
