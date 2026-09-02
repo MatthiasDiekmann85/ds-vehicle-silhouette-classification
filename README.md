@@ -109,17 +109,6 @@ Die Repository-Prüfung benötigt nur die Python-Standardbibliothek:
 python -m unittest discover -s tests -v
 ```
 
-## Veröffentlichungssanitisierung
-
-Die beiden fachlichen Endstände bleiben getrennt erhalten. Für die öffentliche Kopie wurden:
-
-- private Google-Drive- und Colab-Links durch relative beziehungsweise offizielle Quellen ersetzt,
-- eingebettete Projekt-/Kursbilder aus Markdown-Zellen entfernt,
-- gespeicherte Ausgaben mit zehn Rohdatenzeilen und dem vollständigen Labelvektor geleert,
-- personenbezogene Colab-Ausführungsmetadaten und proprietäre Colab-Ausgabeformate entfernt.
-
-Ausführungszähler, aggregierte Tabellen, Reports und Diagramme blieben erhalten. Außer den zwei notwendigen Datenladezellen sind sämtliche Codequellen identisch mit den finalen Originalen. Die Notebooks wurden nach der Sanitisierung bewusst nicht neu ausgeführt.
-
 ## Grenzen und nächste Schritte
 
 - Die Modellwahl basiert auf einem einzelnen Holdout-Split. Da derselbe Holdout auch zum Vergleich der vier Modelle dient, ist die berichtete Leistung keine unabhängige finale Schätzung. Eine verschachtelte oder zumindest stratifizierte Cross-Validation wäre belastbarer.
