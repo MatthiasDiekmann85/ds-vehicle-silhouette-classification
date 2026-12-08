@@ -56,7 +56,7 @@ Alle maschinenlesbaren Kennzahlen, Parameter und Confusion Matrices stehen unter
 
 Grundlage ist der UCI-Datensatz [Statlog (Vehicle Silhouettes)](https://archive.ics.uci.edu/dataset/149/statlog%2Bvehicle%2Bsilhouettes), DOI `10.24432/C5HG6N`, von Pete Mowforth und Barry Shepherd. UCI veröffentlicht ihn unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Die im Projektlauf verwendete `vehicle.csv` enthält 846 Zeilen, 18 numerische Merkmale und die Zielspalte `class`. Ihr SHA-256 ist `041f174218c1762eb8f368343274b6f9f1fddb5e40d7f540852ecb2efc42e8ac`. Der in beiden finalen Notebooks referenzierte Download wurde read-only geprüft und ist byteidentisch mit dieser lokalen Projektdatei.
+Die im Projektlauf verwendete `vehicle.csv` enthält 846 Zeilen, 18 numerische Merkmale und die Zielspalte `class`.
 
 Rohdaten sind trotz geklärter Datensatzlizenz bewusst nicht Teil dieses Repositorys. Herkunft, Schema, Abweichungen vom offiziellen UCI-Archiv und Downloadhinweise sind in [data/README.md](data/README.md) dokumentiert.
 
