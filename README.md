@@ -87,7 +87,7 @@ Rohdaten sind trotz geklärter Datensatzlizenz bewusst nicht Teil dieses Reposit
 
 ## Installation und Ausführung
 
-Als kompatible Portfolio-Referenzumgebung ist Python 3.12 mit festgehaltenen Kernbibliotheken vorgesehen. Die exakten Paketversionen des ursprünglichen Colab-Laufs waren nicht im Notebook gespeichert.
+Als kompatible Portfolio-Referenzumgebung ist Python 3.12 mit festgehaltenen Kernbibliotheken vorgesehen.
 
 ```powershell
 python -m venv .venv
