@@ -7,6 +7,7 @@ htmlcov/
 
 # Environments and editors
 .venv/
+.venv.*/
 venv/
 .idea/
 .vscode/

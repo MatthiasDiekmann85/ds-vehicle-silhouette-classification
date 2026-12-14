@@ -82,31 +82,45 @@ Rohdaten sind trotz geklärter Datensatzlizenz bewusst nicht Teil dieses Reposit
 │   └── zwei aggregierte Ergebnisgrafiken
 ├── tests/
 │   └── test_repository_contract.py
-└── requirements.txt
+├── .python-version
+├── pyproject.toml
+└── uv.lock
 ```
 
 ## Installation und Ausführung
 
-Als kompatible Portfolio-Referenzumgebung ist Python 3.12 mit festgehaltenen Kernbibliotheken vorgesehen.
+Die finalen Kursnotebooks nennen Python 3 als Kernel. Patchversion und Bibliotheksversionen sind dort offen. Die lokale Umgebung verwendet folgende Näherungen.
+
+| Komponente | Version | Einordnung |
+| --- | --- | --- |
+| Python | 3.11.16 | Näherung für den Kurszeitraum |
+| matplotlib | 3.9.2 | Näherung aus der bisherigen Projektkonfiguration |
+| NumPy | 2.0.2 | Näherung aus der bisherigen Projektkonfiguration |
+| pandas | 2.2.2 | Näherung aus der bisherigen Projektkonfiguration |
+| scikit-learn | 1.6.1 | Näherung aus der bisherigen Projektkonfiguration |
+| seaborn | 0.13.2 | Näherung aus der bisherigen Projektkonfiguration |
+| ipykernel | 6.29.5 | Näherung für die lokale Kernelregistrierung |
+| nbclient | 0.10.2 | Näherung für lokale Notebook-Prüfläufe |
+
+Mit uv die Projektumgebung aus der Sperrdatei einrichten und den Kernel für Jupyter registrieren.
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+uv sync --locked
+uv run --locked python -m ipykernel install --user --name ds_machinelearning_projekt --display-name "DS_MachineLearning_Projekt (Python 3.11.16)"
 ```
 
 Für eine lokale Ausführung:
 
-1. Die benötigte Datei gemäß [Datenhinweis](data/README.md) als `data/vehicle.csv` bereitstellen.
-2. Jupyter oder die Notebook-Unterstützung einer IDE verwenden.
-3. Das jeweilige Notebook aus dem Ordner `notebooks` öffnen und nur bei passender Datenbasis vollständig ausführen.
+1. Außerhalb des Projekts einen Arbeitsordner mit den Unterordnern `notebooks/` und `data/` anlegen. Die Notebook-Kopien unter `notebooks/` ablegen und die passende Datei gemäß [Datenhinweis](data/README.md) als `data/vehicle.csv` bereitstellen.
+2. In Jupyter oder der IDE die Notebook-Kopie öffnen und den Kernel `DS_MachineLearning_Projekt (Python 3.11.16)` auswählen.
+3. Die Kopie mit ihrem Notebook-Ordner als Arbeitsverzeichnis ausführen.
 
 Die veröffentlichten Ergebnisdateien wurden nicht durch einen neuen Lauf erzeugt, sondern ausschließlich aus den gespeicherten Ausgaben der finalen Notebooks abgeleitet.
 
 Die Repository-Prüfung benötigt nur die Python-Standardbibliothek:
 
 ```powershell
-python -m unittest discover -s tests -v
+uv run --locked python -B -m unittest discover -s tests -v
 ```
 
 ## Grenzen und nächste Schritte

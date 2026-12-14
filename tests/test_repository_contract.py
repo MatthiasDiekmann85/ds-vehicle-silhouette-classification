@@ -1,6 +1,7 @@
 import csv
 import hashlib
 import json
+import os
 import re
 import unittest
 from collections import defaultdict
@@ -33,6 +34,17 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def repository_files():
+    for folder, directories, filenames in os.walk(REPOSITORY_ROOT):
+        if Path(folder) == REPOSITORY_ROOT:
+            directories[:] = [
+                name for name in directories
+                if name not in {".git", ".venv"} and not name.startswith(".venv.")
+            ]
+        for filename in filenames:
+            yield Path(folder) / filename
+
+
 def cell_source(cell):
     source = cell.get("source", "")
     return "".join(source) if isinstance(source, list) else str(source)
@@ -58,7 +70,9 @@ class PortfolioRepositoryContractTests(unittest.TestCase):
             "README.md",
             ".gitignore",
             ".gitattributes",
-            "requirements.txt",
+            ".python-version",
+            "pyproject.toml",
+            "uv.lock",
             "data/README.md",
             "notebooks/fahrzeugklassifikation_supervised.ipynb",
             "notebooks/fahrzeugklassifikation_unsupervised.ipynb",
@@ -267,7 +281,7 @@ class PortfolioRepositoryContractTests(unittest.TestCase):
             "Projektbild_Supervised.png",
             "Projektbild_Unsupervised.png",
         }
-        published = [path for path in REPOSITORY_ROOT.rglob("*") if path.is_file()]
+        published = list(repository_files())
         self.assertTrue(forbidden_names.isdisjoint(path.name for path in published))
         self.assertEqual(
             [path for path in published if path.suffix.lower() in {".zip", ".joblib", ".pkl"}],
@@ -296,9 +310,7 @@ class PortfolioRepositoryContractTests(unittest.TestCase):
         }
         text_suffixes = {".md", ".txt", ".json", ".csv", ".py", ".ipynb"}
         findings = []
-        for path in REPOSITORY_ROOT.rglob("*"):
-            if not path.is_file() or ".git" in path.parts:
-                continue
+        for path in repository_files():
             if path.suffix.lower() not in text_suffixes and path.name not in {
                 ".gitignore",
                 ".gitattributes",
@@ -313,7 +325,9 @@ class PortfolioRepositoryContractTests(unittest.TestCase):
     def test_local_readme_links_resolve(self):
         missing = []
         link_pattern = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
-        for markdown_path in REPOSITORY_ROOT.rglob("*.md"):
+        for markdown_path in repository_files():
+            if markdown_path.suffix.lower() != ".md":
+                continue
             text = markdown_path.read_text(encoding="utf-8")
             for raw_target in link_pattern.findall(text):
                 target = raw_target.strip().split(maxsplit=1)[0].strip("<>")
