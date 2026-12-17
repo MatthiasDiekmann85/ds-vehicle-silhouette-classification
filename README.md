@@ -28,7 +28,7 @@ K-Means erreicht bei `k=3` den höchsten gespeicherten Silhouette-Score. Die Clu
 
 ![Silhouette-Scores der geprüften K-Means-Modelle](results/kmeans_silhouette_scores.png)
 
-Alle maschinenlesbaren Kennzahlen, Parameter und Confusion Matrices stehen unter [results](results/).
+Alle Kennzahlen, Parameter und Confusion Matrices stehen unter [results](results/).
 
 ## Methodik
 
@@ -58,7 +58,7 @@ Grundlage ist der UCI-Datensatz [Statlog (Vehicle Silhouettes)](https://archive.
 
 Die im Projektlauf verwendete `vehicle.csv` enthält 846 Zeilen, 18 numerische Merkmale und die Zielspalte `class`.
 
-Rohdaten sind trotz geklärter Datensatzlizenz bewusst nicht Teil dieses Repositorys. Herkunft, Schema, Abweichungen vom offiziellen UCI-Archiv und Downloadhinweise sind in [data/README.md](data/README.md) dokumentiert.
+Herkunft, Schema, Abweichungen vom offiziellen UCI-Archiv und Downloadhinweise sind in [data/README.md](data/README.md) dokumentiert.
 
 ## Projektstruktur
 
@@ -89,20 +89,7 @@ Rohdaten sind trotz geklärter Datensatzlizenz bewusst nicht Teil dieses Reposit
 
 ## Installation und Ausführung
 
-Die finalen Kursnotebooks nennen Python 3 als Kernel. Patchversion und Bibliotheksversionen sind dort offen. Die lokale Umgebung verwendet folgende Näherungen.
-
-| Komponente | Version | Einordnung |
-| --- | --- | --- |
-| Python | 3.11.16 | Näherung für den Kurszeitraum |
-| matplotlib | 3.9.2 | Näherung aus der bisherigen Projektkonfiguration |
-| NumPy | 2.0.2 | Näherung aus der bisherigen Projektkonfiguration |
-| pandas | 2.2.2 | Näherung aus der bisherigen Projektkonfiguration |
-| scikit-learn | 1.6.1 | Näherung aus der bisherigen Projektkonfiguration |
-| seaborn | 0.13.2 | Näherung aus der bisherigen Projektkonfiguration |
-| ipykernel | 6.29.5 | Näherung für die lokale Kernelregistrierung |
-| nbclient | 0.10.2 | Näherung für lokale Notebook-Prüfläufe |
-
-Mit uv die Projektumgebung aus der Sperrdatei einrichten und den Kernel für Jupyter registrieren.
+Mit uv die Projektumgebung einrichten und den Kernel für Jupyter registrieren.
 
 ```powershell
 uv sync --locked
@@ -114,8 +101,6 @@ Für eine lokale Ausführung:
 1. Außerhalb des Projekts einen Arbeitsordner mit den Unterordnern `notebooks/` und `data/` anlegen. Die Notebook-Kopien unter `notebooks/` ablegen und die passende Datei gemäß [Datenhinweis](data/README.md) als `data/vehicle.csv` bereitstellen.
 2. In Jupyter oder der IDE die Notebook-Kopie öffnen und den Kernel `DS_MachineLearning_Projekt (Python 3.11.16)` auswählen.
 3. Die Kopie mit ihrem Notebook-Ordner als Arbeitsverzeichnis ausführen.
-
-Die veröffentlichten Ergebnisdateien wurden nicht durch einen neuen Lauf erzeugt, sondern ausschließlich aus den gespeicherten Ausgaben der finalen Notebooks abgeleitet.
 
 Die Repository-Prüfung benötigt nur die Python-Standardbibliothek:
 
