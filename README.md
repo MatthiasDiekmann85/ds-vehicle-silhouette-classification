@@ -67,7 +67,6 @@ Herkunft, Schema, Abweichungen vom offiziellen UCI-Archiv und Downloadhinweise s
 ├── .github/
 │   └── workflows/
 │       └── tests.yml
-├── LICENSE
 ├── notebooks/
 │   ├── fahrzeugklassifikation_supervised.ipynb
 │   └── fahrzeugklassifikation_unsupervised.ipynb
